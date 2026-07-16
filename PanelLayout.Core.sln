@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PanelLayout.Core", "PanelLayout.Core\PanelLayout.Core.csproj", "{3F988F32-7557-468F-90B2-8A1ECB4B983E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PanelLayout.Runner", "PanelLayout.Runner\PanelLayout.Runner.csproj", "{75291CFC-00DD-4B4E-9357-D860A76ACC31}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3F988F32-7557-468F-90B2-8A1ECB4B983E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F988F32-7557-468F-90B2-8A1ECB4B983E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F988F32-7557-468F-90B2-8A1ECB4B983E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F988F32-7557-468F-90B2-8A1ECB4B983E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{75291CFC-00DD-4B4E-9357-D860A76ACC31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{75291CFC-00DD-4B4E-9357-D860A76ACC31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{75291CFC-00DD-4B4E-9357-D860A76ACC31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{75291CFC-00DD-4B4E-9357-D860A76ACC31}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
