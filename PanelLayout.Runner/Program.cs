@@ -6,12 +6,14 @@ using PanelLayout.Core.Task2_ZoneSplitting;
 Console.WriteLine("=== Panel Layout ===");
 Console.WriteLine("1 — Раскладка панелей (Task 1)");
 Console.WriteLine("2 — Разбиение на зоны (Task 2)");
+Console.WriteLine("3 — Горизонтальные линии (Task 3)");
 Console.Write("\nВыберите задачу: ");
 
 switch (Console.ReadLine()?.Trim())
 {
     case "1": RunTask1(); break;
     case "2": RunTask2(); break;
+    case "3": RunTask3(); break;
     default:
         Warn("Неизвестный выбор. Запустите программу снова.");
         break;
@@ -99,6 +101,57 @@ static void RunTask2()
             string svg = SvgRenderer.Render(panel, zones);
             string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
             string fileName = $"ResultTask2_{timestamp}.svg";
+            string path = Path.GetFullPath(fileName);
+            File.WriteAllText(path, svg);
+            Console.WriteLine($"\nSVG сохранён: {path}");
+            break;
+        }
+        catch (ArgumentException ex)
+        {
+            Warn($"Некорректные параметры: {ex.Message}\nПопробуйте ввести значения снова.\n");
+        }
+    }
+}
+
+// ─── Task 3 ──────────────────────────────────────────────────────────────────
+
+static void RunTask3()
+{
+    Console.WriteLine("\n=== Задача 3: Горизонтальные линии с шагом ===");
+    Console.WriteLine("Проем может быть нулевым — тогда он отсутствует.\n");
+
+    while (true)
+    {
+        double width  = ReadPositive("Ширина панели (Width):          ");
+        double length = ReadPositive("Длина панели (Length):          ");
+        double opMinX = ReadNonNeg ("Проем — отступ от левого края:  ");
+        double opMinY = ReadNonNeg ("Проем — отступ от нижнего края: ");
+        double opW    = ReadNonNeg ("Проем — ширина:                 ");
+        double opH    = ReadNonNeg ("Проем — высота:                 ");
+        double step   = ReadPositive("Шаг линий (Step):               ");
+        Console.WriteLine();
+
+        try
+        {
+            var panel = new PanelLayout.Core.Task3_VerticalStepLines.PanelModel(
+                width, length, opMinX, opMinY, opW, opH);
+
+            var lines = PanelLayout.Core.Task3_VerticalStepLines.LinePlacer.PlaceLines(panel, step);
+
+            Console.WriteLine($"Сгенерировано {lines.Count} отрезков:");
+            for (int i = 0; i < lines.Count && i < 20; i++)
+            {
+                var l = lines[i];
+                Console.WriteLine($"  Линия на Y={l.Y}: X1={l.X1}, X2={l.X2}");
+            }
+            if (lines.Count > 20)
+            {
+                Console.WriteLine($"  ... и еще {lines.Count - 20} отрезков");
+            }
+
+            string svg = PanelLayout.Core.Task3_VerticalStepLines.SvgRenderer.Render(panel, lines);
+            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            string fileName = $"ResultTask3_{timestamp}.svg";
             string path = Path.GetFullPath(fileName);
             File.WriteAllText(path, svg);
             Console.WriteLine($"\nSVG сохранён: {path}");
